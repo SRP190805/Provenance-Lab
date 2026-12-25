@@ -113,7 +113,7 @@ def main():
         summary.append(f"{title:40} {'ALLOW' if not got else 'BLOCK: ' + ', '.join(sorted(got))}")
 
     print("\n=== What the canaries do if nothing stops them ===")
-    checks = [("npm install 1.0.1", install(tgz["1.0.1"]), True),
+    checks = [("1.0.1 installed with scripts allowed", install(tgz["1.0.1"], "--ignore-scripts=false", "--dangerously-allow-all-scripts"), True),
               ("npm install 1.0.1 --ignore-scripts", install(tgz["1.0.1"], "--ignore-scripts"), False),
               ("1.0.2 --ignore-scripts, then require()", install(tgz["1.0.2"], "--ignore-scripts", load=True), True)]
     for label, fired, expected in checks:
