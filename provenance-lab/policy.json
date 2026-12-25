@@ -1,0 +1,12 @@
+{
+  "package": "lab-greeter",
+  "provenance": {
+    "builder_id": "https://lab.example/builders/release",
+    "repository": "https://github.com/example/lab-greeter",
+    "ref": "refs/heads/main"
+  },
+  "cooldown_days": 7,
+  "blocked_scripts": ["preinstall", "install", "postinstall", "prepare"],
+  "allow_install_scripts": {},
+  "require_review_of_changes": true
+}
